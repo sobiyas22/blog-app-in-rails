@@ -1,13 +1,30 @@
+<p>
+  <strong>Title:</strong>
+  <%= @blog.title %>
+</p>
+
+<p>
+  <strong>Body:</strong>
+  <%= @blog.body %>
+</p>
+
+<p>
+  <strong>Published:</strong>
+  <%= @blog.published? ? "Yes" : "No" %>
+</p>
+
+<p>
+  <%= link_to "Edit this blog", edit_blog_path(@blog) %> |
+  <%= link_to "Back to blogs", blogs_path %> |
+  <% unless @blog.published? %>
+    <%= button_to "Publish", publish_blog_path(@blog), method: :patch, form: { data: { turbo_confirm: "Publish this blog?" } } %>
+  <% end %>
+</p>
+
 <h2>Comments</h2>
 
 <ul>
-  <% @blog.comments.each do |comment| %>
-    <li>
-      <%= comment.body %>
-      <%= link_to "Delete", blog_comment_path(@blog, comment),
-                  data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
-    </li>
-  <% end %>
+  <%= render @blog.comments %>
 </ul>
 
 <h3>Add a comment</h3>

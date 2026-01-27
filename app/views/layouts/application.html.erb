@@ -24,6 +24,19 @@
   </head>
 
   <body>
+    <header>
+      <h1>Blog App</h1>
+      <nav>
+        <%= link_to "All Blogs", blogs_path %> |
+        <%= link_to "Published", published_blogs_path %> |
+        <%= link_to "Unpublished", unpublished_blogs_path %>
+      </nav>
+      <hr>
+    </header>
+
+    <p style="color: green"><%= notice %></p>
+    <p style="color: red"><%= alert %></p>
+
     <%= yield %>
   </body>
 </html>

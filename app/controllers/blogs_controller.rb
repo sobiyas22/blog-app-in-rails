@@ -57,6 +57,16 @@ class BlogsController < ApplicationController
     end
   end
 
+  def published
+    @blogs = Blog.where(published: true)
+    render :index
+  end
+
+  def unpublished
+    @blogs = Blog.where(published: false)
+    render :index
+  end
+
   def publish
     @blog.update(published: true)
     respond_to do |format|

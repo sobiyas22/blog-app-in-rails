@@ -1,0 +1,6 @@
+<li>
+  <%= comment.body %>
+  <%= link_to "Delete", blog_comment_path(comment.blog, comment),
+              data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+</li>
+
