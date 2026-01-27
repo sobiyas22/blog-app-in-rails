@@ -1,0 +1,20 @@
+<h2>Comments</h2>
+
+<ul>
+  <% @blog.comments.each do |comment| %>
+    <li>
+      <%= comment.body %>
+      <%= link_to "Delete", blog_comment_path(@blog, comment),
+                  data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+    </li>
+  <% end %>
+</ul>
+
+<h3>Add a comment</h3>
+<%= form_with(model: [@blog, Comment.new]) do |form| %>
+  <p>
+    <%= form.label :body %><br>
+    <%= form.text_area :body %>
+  </p>
+  <%= form.submit "Create Comment" %>
+<% end %>
